@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopEase - Modern Online Shopping Destination</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-announcement-bar text-center">
+    <div class="container">
+      <span><i class="fa-solid fa-truck-fast me-1 text-warning"></i> Free Worldwide Shipping on Orders Over ₹5,000! Use code <strong>SAVE10</strong> for 10% off. <a href="offers.html">View Offers</a></span>
+    </div>
+  </div>
+
+  <!-- Main Navbar -->
+  <header class="main-navbar">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg navbar-light p-0">
+        <!-- Logo -->
+        <a class="navbar-brand" href="index.html">
+          <span class="brand-badge"><i class="fa-solid fa-bag-shopping"></i></span>
+          Shop<span>Ease</span>
+        </a>
+
+        <!-- Mobile Toggler -->
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars fs-4"></i>
+        </button>
+
+        <!-- Navbar Menu & Search -->
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+            <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+            <li class="nav-item"><a class="nav-link" href="offers.html">Offers</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+
+          <!-- Search Bar -->
+          <form class="navbar-search-form navbar-search-wrap me-lg-3 my-2 my-lg-0" action="shop.html" method="GET">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input class="form-control" type="search" name="search" placeholder="Search 24+ products, brands..." aria-label="Search">
+            <button class="btn btn-primary search-btn" type="submit">Search</button>
+          </form>
+
+          <!-- Action Icons & Auth -->
+          <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+            <!-- Wishlist Icon -->
+            <a href="wishlist.html" class="nav-action-btn" title="View Wishlist">
+              <i class="fa-regular fa-heart"></i>
+              <span class="nav-count-badge wishlist-count-badge" style="display: none;">0</span>
+            </a>
+
+            <!-- Cart Icon -->
+            <a href="cart.html" class="nav-action-btn" title="View Cart">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span class="nav-count-badge cart-count-badge" style="display: none;">0</span>
+            </a>
+
+            <!-- Dynamic Login/User container -->
+            <div id="navbar-auth-links" class="ms-1">
+              <div class="d-flex align-items-center gap-2">
+                <div class="dropdown">
+                  <button class="btn btn-outline-primary btn-sm fw-semibold dropdown-toggle d-inline-flex align-items-center gap-1" type="button" id="navbar-login-dropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fa-regular fa-user"></i>
+                    <span>Login</span>
+                  </button>
+                  <ul class="dropdown-menu dropdown-menu-end shadow-sm login-choice-menu" aria-labelledby="navbar-login-dropdown">
+                    <li><h6 class="dropdown-header text-uppercase small fw-bold" style="font-size: 0.7rem; letter-spacing: 0.6px; color: #AD647D;">Choose Account Type</h6></li>
+                    <li>
+                      <a class="dropdown-item d-flex align-items-center gap-2 py-2" href="login.html">
+                        <span class="login-choice-icon"><i class="fa-regular fa-user"></i></span>
+                        <span>
+                          <span class="d-block fw-semibold small">User Login</span>
+                          <span class="d-block text-muted" style="font-size: 0.72rem;">Shop, cart &amp; orders</span>
+                        </span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="dropdown-item d-flex align-items-center gap-2 py-2" href="admin-login.html">
+                        <span class="login-choice-icon login-choice-icon-admin"><i class="fa-solid fa-shield-halved"></i></span>
+                        <span>
+                          <span class="d-block fw-semibold small">Admin Login</span>
+                          <span class="d-block text-muted" style="font-size: 0.72rem;">Store management console</span>
+                        </span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+                <a href="register.html" class="btn btn-primary btn-sm fw-semibold d-none d-sm-inline-block">
+                  Register
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Banner Section -->
+    <!-- Trust Features Strip -->
+    <!-- Official Korean Aesthetic Makeup & Beauty Atelier Showcase -->
+    <section class="container my-5">
+      <div class="kbeauty-official-banner mb-4">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <span class="kbeauty-official-pill mb-3">
+              <i class="fa-solid fa-crown"></i> Official LUMÉA Seoul Atelier
+            </span>
+            <h2 class="fw-bold mb-2" style="font-size: 2rem;">Korean Aesthetic Makeup Accessories &amp; Peach-Gold Rituals</h2>
+            <p class="text-secondary mb-4" style="max-width: 560px;">
+              Discover posh, official-edition makeup brushes, LED vanity mirrors, quilted travel pouches, velvet cushion compacts, and glass-skin gift sets crafted in soft peach-pink and champagne-gold.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="shop.html?category=Accessories" class="btn btn-gold-luxury rounded-pill px-4 py-2">
+                Shop Makeup Accessories <i class="fa-solid fa-arrow-right ms-1"></i>
+              </a>
+              <a href="shop.html?category=Beauty" class="btn btn-outline-primary rounded-pill px-4 py-2 fw-semibold">
+                Explore K-Beauty Sets
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-5 text-center">
+            <img src="assets/images/lumea-peach-gold-gift-set.jpg"
+                 alt="LUMÉA Official Korean Aesthetic Peach-Pink and Gold Beauty Set"
+                 class="img-fluid rounded-4 shadow"
+                 style="max-height: 310px; width: 100%; object-fit: cover; border: 2px solid #E5C992;"
+                 onerror="handleImageError(this)">
+          </div>
+        </div>
+      </div>
+
+      <div class="row" id="kbeauty-atelier-grid">
+        <!-- Rendered dynamically from official LUMÉA K-Beauty & Makeup Accessories -->
+      </div>
+    </section>
+<section class="container my-5">
+      <div class="row g-3">
+        <div class="col-md-3 col-sm-6">
+          <div class="feature-card h-100">
+            <div class="feature-icon-wrap"><i class="fa-solid fa-truck-fast"></i></div>
+            <div>
+              <h6 class="mb-1 fw-bold">Free Fast Shipping</h6>
+              <p class="small text-muted mb-0">On all orders over ₹5,000</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="feature-card h-100">
+            <div class="feature-icon-wrap"><i class="fa-solid fa-shield-halved"></i></div>
+            <div>
+              <h6 class="mb-1 fw-bold">100% Secure Checkout</h6>
+              <p class="small text-muted mb-0">256-bit SSL encrypted</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="feature-card h-100">
+            <div class="feature-icon-wrap"><i class="fa-solid fa-arrow-rotate-left"></i></div>
+            <div>
+              <h6 class="mb-1 fw-bold">30-Day Easy Returns</h6>
+              <p class="small text-muted mb-0">No questions asked guarantee</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="feature-card h-100">
+            <div class="feature-icon-wrap"><i class="fa-solid fa-headset"></i></div>
+            <div>
+              <h6 class="mb-1 fw-bold">24/7 Dedicated Support</h6>
+              <p class="small text-muted mb-0">Friendly customer service</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Shop By Category Section -->
+    <section class="container my-5">
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+          <span class="text-primary fw-bold text-uppercase small" style="letter-spacing: 1px;">Collections</span>
+          <h2 class="mb-0 fw-bold">Explore Popular Categories</h2>
+        </div>
+        <a href="categories.html" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold">
+          All Categories <i class="fa-solid fa-arrow-right ms-1"></i>
+        </a>
+      </div>
+
+      <div class="row g-3" id="home-categories-grid">
+        <!-- Rendered dynamically from CATEGORIES -->
+      </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="container my-5">
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+          <span class="text-primary fw-bold text-uppercase small" style="letter-spacing: 1px;">Handpicked For You</span>
+          <h2 class="mb-0 fw-bold">Featured Products</h2>
+        </div>
+        <a href="shop.html" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold">
+          View All <i class="fa-solid fa-arrow-right ms-1"></i>
+        </a>
+      </div>
+
+      <div class="row" id="featured-products-grid">
+        <!-- Injected via app.js -->
+      </div>
+    </section>
+
+    <!-- Mid Promotional Banner -->
+    <section class="container my-5">
+      <div class="promo-banner">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <span class="badge px-3 py-2 rounded-pill fw-bold mb-2" style="background-color: #F7ECDA; color: #8A6526; border: 1px solid #E5C992;">LIMITED TIME OFFER</span>
+            <h2 class="fw-bold mb-2" style="color: #AD647D;">Save Up to 40% on Cutting-Edge Electronics</h2>
+            <p class="text-secondary mb-4 mb-lg-0">From active noise-cancelling headphones to smartwatches and 4K action cameras, get high performance gear at unbeatable prices.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a href="shop.html?category=Electronics" class="btn btn-primary promo-btn shadow-lg">
+              Explore Electronics <i class="fa-solid fa-arrow-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Trending & Popular Products Section -->
+    <section class="container my-5">
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+          <span class="text-danger fw-bold text-uppercase small" style="letter-spacing: 1px;"><i class="fa-solid fa-fire me-1"></i> Most Loved</span>
+          <h2 class="mb-0 fw-bold">Trending Products</h2>
+        </div>
+        <a href="shop.html?sort=popular" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold">
+          Shop Trending <i class="fa-solid fa-arrow-right ms-1"></i>
+        </a>
+      </div>
+
+      <div class="row" id="trending-products-grid">
+        <!-- Injected via app.js -->
+      </div>
+    </section>
+
+    <!-- New Arrivals Section -->
+    <section class="container my-5">
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+          <span class="text-success fw-bold text-uppercase small" style="letter-spacing: 1px;"><i class="fa-solid fa-sparkles me-1"></i> Fresh In Stock</span>
+          <h2 class="mb-0 fw-bold">New Arrivals</h2>
+        </div>
+        <a href="shop.html?sort=newest" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold">
+          Discover More <i class="fa-solid fa-arrow-right ms-1"></i>
+        </a>
+      </div>
+
+      <div class="row" id="new-arrivals-grid">
+        <!-- Injected via app.js -->
+      </div>
+    </section>
+
+    <!-- Customer Testimonials -->
+    <section class="container my-5 py-4 border-top">
+      <div class="text-center mb-5">
+        <span class="text-primary fw-bold text-uppercase small">Real Reviews</span>
+        <h2 class="fw-bold">What Our Customers Say</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+            <div class="d-flex gap-1 text-warning mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-secondary italic mb-3">"The AeroTune headphones exceeded my expectations. The sound clarity and noise cancelling are phenomenal. Shipping took just 2 days!"</p>
+            <div class="d-flex align-items-center gap-3 mt-auto">
+              <div class="rounded-circle fw-bold d-flex align-items-center justify-content-center shadow-sm" style="width: 42px; height: 42px; background-color: #F8BBD0; color: #AD647D; border: 1px solid #F3C6D6;">SR</div>
+              <div>
+                <h6 class="mb-0 fw-bold">Sarah Jenkins</h6>
+                <small class="text-muted">Verified Buyer • New York</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+            <div class="d-flex gap-1 text-warning mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-secondary italic mb-3">"ShopEase makes shopping so seamless. The checkout is straightforward, and the customer support answered my questions within minutes."</p>
+            <div class="d-flex align-items-center gap-3 mt-auto">
+              <div class="rounded-circle fw-bold d-flex align-items-center justify-content-center shadow-sm" style="width: 42px; height: 42px; background-color: #FCE4EC; color: #AD647D; border: 1px solid #F3C6D6;">DK</div>
+              <div>
+                <h6 class="mb-0 fw-bold">David Kim</h6>
+                <small class="text-muted">Verified Buyer • California</small>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+            <div class="d-flex gap-1 text-warning mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-secondary italic mb-3">"Handcrafted leather oxfords were true to size and luxurious quality. Packaging was eco-friendly and arrived in immaculate condition."</p>
+            <div class="d-flex align-items-center gap-3 mt-auto">
+              <div class="rounded-circle fw-bold d-flex align-items-center justify-content-center shadow-sm" style="width: 42px; height: 42px; background-color: #F48FB1; color: #ffffff;">EP</div>
+              <div>
+                <h6 class="mb-0 fw-bold">Elena Patel</h6>
+                <small class="text-muted">Verified Buyer • Chicago</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Professional Footer -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <!-- Col 1: Brand & Bio -->
+        <div class="col-lg-4 col-md-6">
+          <a class="navbar-brand text-white mb-3 d-inline-flex" href="index.html">
+            <span class="brand-badge"><i class="fa-solid fa-bag-shopping"></i></span>
+            <span class="text-white">Shop<span class="text-primary">Ease</span></span>
+          </a>
+          <p class="text-secondary small pe-lg-4 mb-4">
+            ShopEase is your trusted modern destination for authentic premium apparel, top-tier consumer technology, designer footwear, and lifestyle innovations. Quality you can trust, delivered with care.
+          </p>
+          <div class="d-flex gap-2">
+            <a href="#" class="social-icon-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon-btn" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="social-icon-btn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 2: Quick Links -->
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5>Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop All</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="offers.html">Deals & Offers</a></li>
+            <li><a href="cart.html">Shopping Cart</a></li>
+            <li><a href="wishlist.html">My Wishlist</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Customer Care -->
+        <div class="col-lg-3 col-md-6 col-6">
+          <h5>Customer Care</h5>
+          <ul class="footer-links">
+            <li><a href="about.html">About ShopEase</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="contact.html#faq-section">Frequently Asked Questions</a></li>
+            <li><a href="checkout.html">Checkout Demo</a></li>
+            <li><a href="login.html">My Account Login</a></li>
+            <li><a href="register.html">Create Account</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Newsletter -->
+        <div class="col-lg-3 col-md-6">
+          <h5>Stay Connected</h5>
+          <p class="small text-secondary mb-3">Subscribe to receive early access to flash sales, exclusive discounts, and new arrivals.</p>
+          <form onsubmit="event.preventDefault(); showToast('Subscribed!', 'Thank you for subscribing to ShopEase newsletter.', 'success'); this.reset();">
+            <div class="input-group mb-2">
+              <input type="email" class="form-control form-control-sm" placeholder="Enter your email" required>
+              <button class="btn btn-primary btn-sm px-3" type="submit">Join</button>
+            </div>
+            <small class="text-secondary" style="font-size: 0.75rem;">We respect your privacy. Unsubscribe anytime.</small>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          &copy; 2026 ShopEase E-Commerce Inc. All rights reserved.
+        </div>
+        <div class="d-flex align-items-center gap-3 text-secondary fs-5">
+          <i class="fa-brands fa-cc-visa" title="Visa"></i>
+          <i class="fa-brands fa-cc-mastercard" title="Mastercard"></i>
+          <i class="fa-brands fa-cc-paypal" title="PayPal"></i>
+          <i class="fa-brands fa-cc-apple-pay" title="Apple Pay"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script>
+    // Populate dynamic sections on home page
+    document.addEventListener('DOMContentLoaded', () => {
+      // 0. Render Official Korean Aesthetic Makeup Accessories & K-Beauty Atelier (4 flagship items)
+      const atelierGrid = document.getElementById('kbeauty-atelier-grid');
+      if (atelierGrid && typeof getProductById === 'function') {
+        const atelierIds = [25, 26, 27, 16];
+        const atelierProducts = atelierIds.map(id => getProductById(id)).filter(Boolean);
+        atelierGrid.innerHTML = atelierProducts.map(p => renderProductCard(p)).join('');
+      }
+
+      // 1. Render Category cards
+      const categoriesGrid = document.getElementById('home-categories-grid');
+      const categoriesList = typeof getAllCategories === 'function' ? getAllCategories() : (window.CATEGORIES || []);
+      if (categoriesGrid && categoriesList.length) {
+        categoriesGrid.innerHTML = categoriesList.map(cat => `
+          <div class="col-lg-2 col-md-4 col-6">
+            <a href="shop.html?category=${encodeURIComponent(cat.name)}" class="category-card text-decoration-none">
+              <img src="${cat.image}" alt="${cat.name}" class="category-img-circle" onerror="handleImageError(this)">
+              <div class="category-card-title">${cat.name}</div>
+              <div class="category-item-count">${cat.count} Items</div>
+            </a>
+          </div>
+        `).join('');
+      }
+
+      // 2. Render Featured products (first 4)
+      const featuredGrid = document.getElementById('featured-products-grid');
+      if (featuredGrid && typeof getFeaturedProducts === 'function') {
+        const featured = getFeaturedProducts(4);
+        featuredGrid.innerHTML = featured.map(p => renderProductCard(p)).join('');
+      }
+
+      // 3. Render Trending products (4)
+      const trendingGrid = document.getElementById('trending-products-grid');
+      if (trendingGrid && typeof getTrendingProducts === 'function') {
+        const trending = getTrendingProducts(4);
+        trendingGrid.innerHTML = trending.map(p => renderProductCard(p)).join('');
+      }
+
+      // 4. Render New Arrivals (4)
+      const arrivalsGrid = document.getElementById('new-arrivals-grid');
+      if (arrivalsGrid && typeof getNewArrivals === 'function') {
+        const arrivals = getNewArrivals(4);
+        arrivalsGrid.innerHTML = arrivals.map(p => renderProductCard(p)).join('');
+      }
+    });
+  </script>
+</body>
+</html>

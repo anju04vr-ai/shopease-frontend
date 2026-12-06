@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Special Deals & Offers - ShopEase</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-announcement-bar text-center">
+    <div class="container">
+      <span><i class="fa-solid fa-fire me-1 text-danger"></i> Mega Flash Sale: Save up to 70% on select premium inventory today only!</span>
+    </div>
+  </div>
+
+  <!-- Main Navbar -->
+  <header class="main-navbar">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg navbar-light p-0">
+        <a class="navbar-brand" href="index.html">
+          <span class="brand-badge"><i class="fa-solid fa-bag-shopping"></i></span>
+          Shop<span>Ease</span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars fs-4"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+            <li class="nav-item"><a class="nav-link active" href="offers.html">Offers</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+
+          <form class="navbar-search-form navbar-search-wrap me-lg-3 my-2 my-lg-0" action="shop.html" method="GET">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input class="form-control" type="search" name="search" placeholder="Search discounts..." aria-label="Search">
+            <button class="btn btn-primary search-btn" type="submit">Search</button>
+          </form>
+
+          <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+            <a href="wishlist.html" class="nav-action-btn" title="View Wishlist">
+              <i class="fa-regular fa-heart"></i>
+              <span class="nav-count-badge wishlist-count-badge" style="display: none;">0</span>
+            </a>
+
+            <a href="cart.html" class="nav-action-btn" title="View Cart">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span class="nav-count-badge cart-count-badge" style="display: none;">0</span>
+            </a>
+
+            <div id="navbar-auth-links" class="ms-1">
+              <a href="login.html" class="btn btn-outline-primary btn-sm fw-semibold">
+                <i class="fa-regular fa-user me-1"></i> Log In
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Breadcrumbs -->
+  <div class="bg-white border-bottom py-3 mb-4">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0 small">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Offers & Deals</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container mb-5">
+    <!-- Hero Deal Banner with Countdown Timer -->
+    <div class="card border-0 rounded-4 overflow-hidden shadow-sm mb-5" style="background: linear-gradient(135deg, #FCE4EC 0%, #F8D7E3 50%, #F8BBD0 100%); color: #333333; border: 1px solid #F3C6D6;">
+      <div class="card-body p-lg-5 p-4">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <span class="badge px-3 py-2 rounded-pill fw-bold mb-3" style="background-color: #F8BBD0; color: #AD647D; border: 1px solid #F48FB1;">
+              <i class="fa-solid fa-bolt me-1"></i> 24-HOUR FLASH SALE
+            </span>
+            <h1 class="display-5 fw-bold mb-3" style="color: #AD647D;">Super Saver Festival</h1>
+            <p class="fs-5 text-secondary mb-4">Extraordinary markdowns on our highest-rated tech gadgets, designer apparel, footwear, and home conveniences.</p>
+            
+            <!-- Countdown Timer Display -->
+            <div class="d-flex gap-3 mb-4 text-center">
+              <div class="rounded-3 p-2 px-3 shadow-sm" style="background-color: #ffffff; border: 1px solid #F3C6D6;">
+                <div class="fs-4 fw-bolder" style="color: #AD647D;" id="countdown-hours">08</div>
+                <small class="text-uppercase text-muted" style="font-size: 0.7rem;">Hours</small>
+              </div>
+              <div class="rounded-3 p-2 px-3 shadow-sm" style="background-color: #ffffff; border: 1px solid #F3C6D6;">
+                <div class="fs-4 fw-bolder" style="color: #AD647D;" id="countdown-mins">45</div>
+                <small class="text-uppercase text-muted" style="font-size: 0.7rem;">Mins</small>
+              </div>
+              <div class="rounded-3 p-2 px-3 shadow-sm" style="background-color: #ffffff; border: 1px solid #F3C6D6;">
+                <div class="fs-4 fw-bolder" style="color: #AD647D;" id="countdown-secs">19</div>
+                <small class="text-uppercase text-muted" style="font-size: 0.7rem;">Secs</small>
+              </div>
+            </div>
+
+            <a href="shop.html" class="btn btn-primary rounded-pill px-4 py-3 fw-bold shadow">
+              Shop All Deals Now <i class="fa-solid fa-arrow-right ms-2"></i>
+            </a>
+          </div>
+
+          <div class="col-lg-5 text-center d-none d-lg-block">
+            <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=700&q=80" alt="Special Sale" class="img-fluid rounded-4 shadow-lg" style="max-height: 320px; object-fit: cover; border: 3px solid rgba(255,255,255,0.2);" onerror="handleImageError(this)">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exclusive Coupon Codes Section -->
+    <section class="mb-5">
+      <div class="text-center mb-4">
+        <span class="text-primary fw-bold text-uppercase small" style="letter-spacing: 1px;">Checkout Savings</span>
+        <h2 class="fw-bold">Active Promo Coupons</h2>
+        <p class="text-muted small">Click any coupon below to copy the code directly to your clipboard for instant checkout discount.</p>
+      </div>
+
+      <div class="row g-3">
+        <!-- Coupon 1 -->
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center border-start border-primary border-4">
+            <div class="badge bg-primary-subtle text-primary fw-bold mb-2">FLAT 10% DISCOUNT</div>
+            <h4 class="fw-bold mb-1">SAVE10</h4>
+            <p class="text-muted small mb-3">Get 10% instant discount off any cart order value.</p>
+            <button class="btn btn-outline-primary btn-sm rounded-pill fw-semibold" onclick="copyCouponCode('SAVE10', this)">
+              <i class="fa-regular fa-copy me-1"></i> Copy Code
+            </button>
+          </div>
+        </div>
+
+        <!-- Coupon 2 -->
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center border-start border-success border-4">
+            <div class="badge bg-success-subtle text-success fw-bold mb-2">NEW USER BONUS</div>
+            <h4 class="fw-bold mb-1">WELCOME20</h4>
+            <p class="text-muted small mb-3">20% off for first-time shoppers and registered customers.</p>
+            <button class="btn btn-outline-success btn-sm rounded-pill fw-semibold" onclick="copyCouponCode('WELCOME20', this)">
+              <i class="fa-regular fa-copy me-1"></i> Copy Code
+            </button>
+          </div>
+        </div>
+
+        <!-- Coupon 3 -->
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center border-start border-warning border-4">
+            <div class="badge bg-warning-subtle text-dark fw-bold mb-2">FREE LOGISTICS</div>
+            <h4 class="fw-bold mb-1">FREESHIP</h4>
+            <p class="text-muted small mb-3">100% Free Express delivery on any order size.</p>
+            <button class="btn btn-outline-warning text-dark btn-sm rounded-pill fw-semibold" onclick="copyCouponCode('FREESHIP', this)">
+              <i class="fa-regular fa-copy me-1"></i> Copy Code
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Discounted Products Showcase -->
+    <section>
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+          <span class="text-danger fw-bold text-uppercase small"><i class="fa-solid fa-tags me-1"></i> Biggest Savings</span>
+          <h2 class="fw-bold mb-0">Deals of the Week</h2>
+        </div>
+        <a href="shop.html" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold">
+          Explore All Products <i class="fa-solid fa-arrow-right ms-1"></i>
+        </a>
+      </div>
+
+      <div class="row" id="offers-products-grid">
+        <!-- Injected dynamically via js/products.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4 col-md-6">
+          <a class="navbar-brand text-white mb-3 d-inline-flex" href="index.html">
+            <span class="brand-badge"><i class="fa-solid fa-bag-shopping"></i></span>
+            <span class="text-white">Shop<span class="text-primary">Ease</span></span>
+          </a>
+          <p class="text-secondary small pe-lg-4 mb-4">
+            Unbeatable prices, guaranteed authenticity, and 100% transparent promotions every single day.
+          </p>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5>Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="offers.html">Offers</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 col-6">
+          <h5>Shopping Perks</h5>
+          <ul class="footer-links">
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5>Support</h5>
+          <p class="small text-secondary mb-2">Need assistance with coupon application?</p>
+          <a href="contact.html" class="btn btn-outline-light btn-sm rounded-pill">Contact Support</a>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex justify-content-between align-items-center">
+        <div>&copy; 2026 ShopEase E-Commerce. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Render discounted products
+      const grid = document.getElementById('offers-products-grid');
+      if (grid && typeof getOfferProducts === 'function') {
+        const offerProds = getOfferProducts(8);
+        grid.innerHTML = offerProds.map(p => renderProductCard(p)).join('');
+      }
+
+      // 2. Countdown Timer simulation
+      let totalSeconds = 8 * 3600 + 45 * 60 + 19;
+      setInterval(() => {
+        if (totalSeconds > 0) {
+          totalSeconds--;
+          const hrs = Math.floor(totalSeconds / 3600);
+          const mins = Math.floor((totalSeconds % 3600) / 60);
+          const secs = totalSeconds % 60;
+          document.getElementById('countdown-hours').textContent = String(hrs).padStart(2, '0');
+          document.getElementById('countdown-mins').textContent = String(mins).padStart(2, '0');
+          document.getElementById('countdown-secs').textContent = String(secs).padStart(2, '0');
+        }
+      }, 1000);
+    });
+
+    function copyCouponCode(code, btn) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(code).then(() => {
+          showToast('Copied!', `Coupon code "${code}" copied to clipboard.`, 'success');
+          const originalText = btn.innerHTML;
+          btn.innerHTML = '<i class="fa-solid fa-check me-1"></i> Copied!';
+          btn.classList.add('btn-success');
+          btn.classList.remove('btn-outline-primary', 'btn-outline-success', 'btn-outline-warning');
+          setTimeout(() => {
+            btn.innerHTML = originalText;
+            btn.classList.remove('btn-success');
+            btn.classList.add('btn-outline-primary');
+          }, 2000);
+        }).catch(() => {
+          fallbackCopy(code);
+        });
+      } else {
+        fallbackCopy(code);
+      }
+    }
+
+    function fallbackCopy(code) {
+      showToast('Promo Code', `Use code "${code}" at checkout to claim your discount.`, 'info');
+    }
+  </script>
+</body>
+</html>

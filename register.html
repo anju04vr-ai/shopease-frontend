@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create an Account - ShopEase</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-announcement-bar text-center">
+    <div class="container">
+      <span><i class="fa-solid fa-gift me-1 text-warning"></i> Register today and get an instant 20% discount coupon code <strong>WELCOME20</strong>!</span>
+    </div>
+  </div>
+
+  <!-- Main Navbar -->
+  <header class="main-navbar">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg navbar-light p-0">
+        <a class="navbar-brand" href="index.html">
+          <span class="brand-badge"><i class="fa-solid fa-bag-shopping"></i></span>
+          Shop<span>Ease</span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars fs-4"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+            <li class="nav-item"><a class="nav-link" href="offers.html">Offers</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0 ms-auto">
+            <a href="wishlist.html" class="nav-action-btn" title="View Wishlist">
+              <i class="fa-regular fa-heart"></i>
+              <span class="nav-count-badge wishlist-count-badge" style="display: none;">0</span>
+            </a>
+
+            <a href="cart.html" class="nav-action-btn" title="View Cart">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span class="nav-count-badge cart-count-badge" style="display: none;">0</span>
+            </a>
+
+            <div id="navbar-auth-links" class="ms-1">
+              <a href="login.html" class="btn btn-outline-primary btn-sm fw-semibold">
+                <i class="fa-regular fa-user me-1"></i> Log In
+              </a>
+              <a href="register.html" class="btn btn-primary btn-sm fw-semibold ms-1 active">
+                Register
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Register Form Card -->
+  <main class="auth-wrapper">
+    <div class="auth-card" style="max-width: 540px;">
+      <div class="text-center mb-4">
+        <div class="brand-badge mx-auto mb-3" style="width: 52px; height: 52px; font-size: 1.5rem;">
+          <i class="fa-solid fa-user-plus"></i>
+        </div>
+        <h3 class="fw-bold text-dark mb-1">Create Your Account</h3>
+        <p class="text-muted small">Join ShopEase for fast checkout, order tracking, and exclusive discounts</p>
+      </div>
+
+      <!-- Error feedback alert -->
+      <div id="register-error-alert" class="alert alert-danger py-2 px-3 small rounded-3 mb-3" style="display: none;">
+        <i class="fa-solid fa-circle-exclamation me-1"></i>
+        <span id="register-error-msg">Error creating account.</span>
+      </div>
+
+      <form id="register-form" novalidate onsubmit="handleRegisterSubmit(event)">
+        <div class="row g-3 mb-3">
+          <!-- Full Name -->
+          <div class="col-12">
+            <label for="reg-name" class="form-label small fw-bold text-secondary">Full Name <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text bg-light text-muted border-end-0"><i class="fa-regular fa-user"></i></span>
+              <input type="text" class="form-control border-start-0" id="reg-name" placeholder="John Doe" required minlength="2">
+              <div class="invalid-feedback">Please enter your name.</div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="col-md-6">
+            <label for="reg-email" class="form-label small fw-bold text-secondary">Email Address <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text bg-light text-muted border-end-0"><i class="fa-regular fa-envelope"></i></span>
+              <input type="email" class="form-control border-start-0" id="reg-email" placeholder="john@example.com" required>
+              <div class="invalid-feedback">Please enter a valid email.</div>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="col-md-6">
+            <label for="reg-phone" class="form-label small fw-bold text-secondary">Phone Number</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light text-muted border-end-0"><i class="fa-solid fa-phone"></i></span>
+              <input type="tel" class="form-control border-start-0" id="reg-phone" placeholder="+1 (555) 000-0000">
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="col-md-6">
+            <label for="reg-password" class="form-label small fw-bold text-secondary">Password <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text bg-light text-muted border-end-0"><i class="fa-solid fa-lock"></i></span>
+              <input type="password" class="form-control border-start-0" id="reg-password" placeholder="At least 6 chars" required minlength="6">
+              <div class="invalid-feedback">Minimum 6 characters.</div>
+            </div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="col-md-6">
+            <label for="reg-confirm-password" class="form-label small fw-bold text-secondary">Confirm Password <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text bg-light text-muted border-end-0"><i class="fa-solid fa-shield"></i></span>
+              <input type="password" class="form-control border-start-0" id="reg-confirm-password" placeholder="Re-enter password" required minlength="6">
+              <div class="invalid-feedback" id="confirm-feedback">Please confirm your password.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-check mb-4">
+          <input class="form-check-input" type="checkbox" id="regTerms" required checked>
+          <label class="form-check-label small text-muted" for="regTerms">
+            I agree to the ShopEase <a href="#" onclick="event.preventDefault(); showToast('Terms', 'ShopEase standard terms and customer privacy policy.', 'info');">Terms & Conditions</a> and <a href="#" onclick="event.preventDefault(); showToast('Privacy', 'Your privacy is 100% protected.', 'info');">Privacy Policy</a>.
+          </label>
+          <div class="invalid-feedback">You must accept the terms before creating an account.</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 py-2 rounded-pill fw-bold mb-3 shadow-sm">
+          Complete Registration
+        </button>
+
+        <div class="text-center small text-muted">
+          Already have an account? 
+          <a href="login.html" class="fw-bold text-primary text-decoration-none">Sign In</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer mt-auto">
+    <div class="container text-center py-4">
+      <p class="small text-secondary mb-0">&copy; 2026 ShopEase E-Commerce Inc. Demonstration registration page.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script>
+    async function handleRegisterSubmit(event) {
+      event.preventDefault();
+      const form = document.getElementById('register-form');
+      const errorBox = document.getElementById('register-error-alert');
+      const errorMsg = document.getElementById('register-error-msg');
+
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const phone = document.getElementById('reg-phone').value.trim();
+      const password = document.getElementById('reg-password').value;
+      const confirmPassword = document.getElementById('reg-confirm-password').value;
+
+      if (!form.checkValidity()) {
+        form.classList.add('was-validated');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        document.getElementById('reg-confirm-password').setCustomValidity("Passwords do not match");
+        document.getElementById('confirm-feedback').textContent = "Passwords do not match.";
+        form.classList.add('was-validated');
+        errorMsg.textContent = 'Passwords do not match. Please verify both fields.';
+        errorBox.style.display = 'block';
+        return;
+      } else {
+        document.getElementById('reg-confirm-password').setCustomValidity("");
+      }
+
+      const payload = { name, email, phone, password };
+      const result = typeof registerUserWithBackend === 'function'
+        ? await registerUserWithBackend(payload)
+        : registerUser(payload);
+
+      if (result.success) {
+        errorBox.style.display = 'none';
+        showToast('Account Created!', `Welcome to ShopEase, ${name}! Redirecting you to home...`, 'success');
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 1000);
+      } else {
+        errorMsg.textContent = result.message || 'Error registering account.';
+        errorBox.style.display = 'block';
+        showToast('Registration Error', result.message, 'danger');
+      }
+    }
+  </script>
+</body>
+</html>

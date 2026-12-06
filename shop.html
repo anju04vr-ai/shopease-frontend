@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop All Products - ShopEase</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-announcement-bar text-center">
+    <div class="container">
+      <span><i class="fa-solid fa-tag me-1 text-warning"></i> Exclusive online catalog: 24+ premium products ready for immediate dispatch! <a href="offers.html">Check Special Offers</a></span>
+    </div>
+  </div>
+
+  <!-- Main Navbar -->
+  <header class="main-navbar">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg navbar-light p-0">
+        <a class="navbar-brand" href="index.html">
+          <span class="brand-badge"><i class="fa-solid fa-bag-shopping"></i></span>
+          Shop<span>Ease</span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars fs-4"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link active" href="shop.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+            <li class="nav-item"><a class="nav-link" href="offers.html">Offers</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+
+          <!-- Search Form -->
+          <form class="navbar-search-form navbar-search-wrap me-lg-3 my-2 my-lg-0" id="shop-page-nav-search">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input class="form-control" type="search" name="search" id="nav-search-input" placeholder="Search products, brands..." aria-label="Search">
+            <button class="btn btn-primary search-btn" type="submit">Search</button>
+          </form>
+
+          <!-- Action Icons & Auth -->
+          <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+            <a href="wishlist.html" class="nav-action-btn" title="View Wishlist">
+              <i class="fa-regular fa-heart"></i>
+              <span class="nav-count-badge wishlist-count-badge" style="display: none;">0</span>
+            </a>
+
+            <a href="cart.html" class="nav-action-btn" title="View Cart">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span class="nav-count-badge cart-count-badge" style="display: none;">0</span>
+            </a>
+
+            <div id="navbar-auth-links" class="ms-1">
+              <a href="login.html" class="btn btn-outline-primary btn-sm fw-semibold">
+                <i class="fa-regular fa-user me-1"></i> Log In
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Breadcrumbs -->
+  <div class="bg-white border-bottom py-3 mb-4">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0 small">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page" id="breadcrumb-current">Shop All Products</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Shop Layout -->
+  <main class="container mb-5">
+    <div class="row g-4">
+      <!-- Sidebar Filters (Col 3) -->
+      <aside class="col-lg-3">
+        <div class="card border-0 shadow-sm rounded-4 p-4 sticky-top" style="top: 85px; z-index: 10;">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0"><i class="fa-solid fa-filter me-2 text-primary"></i>Filters</h5>
+            <button class="btn btn-link text-primary p-0 small fw-semibold text-decoration-none" onclick="resetAllFilters()">Reset</button>
+          </div>
+
+          <!-- Keyword Search in Sidebar -->
+          <div class="mb-4">
+            <label for="sidebar-search-input" class="form-label small fw-bold text-uppercase text-secondary">Search Keyword</label>
+            <div class="input-group">
+              <input type="text" id="sidebar-search-input" class="form-control form-control-sm" placeholder="e.g. shirt, 4k, serum...">
+              <button class="btn btn-outline-secondary btn-sm" type="button" onclick="applyFilters()"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+          </div>
+
+          <!-- Category Filter -->
+          <div class="mb-4">
+            <label class="form-label small fw-bold text-uppercase text-secondary">Category</label>
+            <div class="list-group list-group-flush border-0" id="filter-category-list">
+              <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center active border-0 rounded-2 px-2 py-1 mb-1" data-category="all" onclick="selectCategoryFilter('all', this)">
+                <span>All Categories</span>
+                <span class="badge bg-primary rounded-pill" id="cat-count-all">24</span>
+              </button>
+              <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center border-0 rounded-2 px-2 py-1 mb-1" data-category="Clothing" onclick="selectCategoryFilter('Clothing', this)">
+                <span>Clothing</span>
+                <span class="badge bg-light text-dark rounded-pill">4</span>
+              </button>
+              <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center border-0 rounded-2 px-2 py-1 mb-1" data-category="Electronics" onclick="selectCategoryFilter('Electronics', this)">
+                <span>Electronics</span>
+                <span class="badge bg-light text-dark rounded-pill">4</span>
+              </button>
+              <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center border-0 rounded-2 px-2 py-1 mb-1" data-category="Footwear" onclick="selectCategoryFilter('Footwear', this)">
+                <span>Footwear</span>
+                <span class="badge bg-light text-dark rounded-pill">4</span>
+              </button>
+              <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center border-0 rounded-2 px-2 py-1 mb-1" data-category="Accessories" onclick="selectCategoryFilter('Accessories', this)">
+                <span>Accessories</span>
+                <span class="badge bg-light text-dark rounded-pill">4</span>
+              </button>
+              <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center border-0 rounded-2 px-2 py-1 mb-1" data-category="Beauty" onclick="selectCategoryFilter('Beauty', this)">
+                <span>Beauty</span>
+                <span class="badge bg-light text-dark rounded-pill">4</span>
+              </button>
+              <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center border-0 rounded-2 px-2 py-1 mb-1" data-category="Home Appliances" onclick="selectCategoryFilter('Home Appliances', this)">
+                <span>Home Appliances</span>
+                <span class="badge bg-light text-dark rounded-pill">4</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Price Range Filter -->
+          <div class="mb-4">
+            <label class="form-label small fw-bold text-uppercase text-secondary">Price Range</label>
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="radio" name="priceFilter" id="priceAll" value="all" checked onchange="applyFilters()">
+              <label class="form-check-label small" for="priceAll">All Prices</label>
+            </div>
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="radio" name="priceFilter" id="priceUnder50" value="under50" onchange="applyFilters()">
+              <label class="form-check-label small" for="priceUnder50">Under ₹5,000</label>
+            </div>
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="radio" name="priceFilter" id="price50to100" value="50to100" onchange="applyFilters()">
+              <label class="form-check-label small" for="price50to100">₹5,000 to ₹10,000</label>
+            </div>
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="radio" name="priceFilter" id="price100to150" value="100to150" onchange="applyFilters()">
+              <label class="form-check-label small" for="price100to150">₹10,000 to ₹15,000</label>
+            </div>
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="radio" name="priceFilter" id="priceOver150" value="over150" onchange="applyFilters()">
+              <label class="form-check-label small" for="priceOver150">Over ₹15,000</label>
+            </div>
+          </div>
+
+          <!-- Customer Rating Filter -->
+          <div class="mb-4">
+            <label class="form-label small fw-bold text-uppercase text-secondary">Minimum Rating</label>
+            <select class="form-select form-select-sm" id="filter-min-rating" onchange="applyFilters()">
+              <option value="0">All Ratings</option>
+              <option value="4.7">4.7 Stars & above</option>
+              <option value="4.5">4.5 Stars & above</option>
+              <option value="4.0">4.0 Stars & above</option>
+            </select>
+          </div>
+
+          <!-- Availability Filter -->
+          <div class="mb-2">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="filter-in-stock" onchange="applyFilters()">
+              <label class="form-check-label small fw-semibold" for="filter-in-stock">
+                In Stock Only
+              </label>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Products Grid & Controls (Col 9) -->
+      <section class="col-lg-9">
+        <!-- Top Toolbar -->
+        <div class="card border-0 shadow-sm rounded-4 p-3 mb-4">
+          <div class="row align-items-center g-3">
+            <div class="col-md-6 col-12">
+              <span class="text-muted small">Showing <strong id="product-count-display" class="text-dark">24</strong> products</span>
+              <span id="active-filter-badge-wrap" class="ms-2"></span>
+            </div>
+            <div class="col-md-6 col-12 text-md-end">
+              <div class="d-inline-flex align-items-center gap-2">
+                <label for="sort-select" class="small text-secondary fw-semibold text-nowrap mb-0">Sort By:</label>
+                <select id="sort-select" class="form-select form-select-sm" style="width: auto;" onchange="applyFilters()">
+                  <option value="featured">Featured / Popular</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="rating-desc">Customer Rating</option>
+                  <option value="newest">Newest Arrivals</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Cards Grid -->
+        <div class="row" id="shop-products-grid">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Empty Search & Filter Message -->
+        <div id="shop-empty-state" class="empty-state-box" style="display: none;">
+          <div class="empty-state-icon">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+          <h4 class="fw-bold mb-2">No Products Found</h4>
+          <p class="text-muted mb-4 max-w-400 mx-auto">We couldn't find any products matching your current filters and search terms. Try clearing some filters or searching for something else.</p>
+          <button class="btn btn-primary rounded-pill px-4 py-2 fw-semibold" onclick="resetAllFilters()">
+            <i class="fa-solid fa-arrow-rotate-left me-1"></i> Reset All Filters
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4 col-md-6">
+          <a class="navbar-brand text-white mb-3 d-inline-flex" href="index.html">
+            <span class="brand-badge"><i class="fa-solid fa-bag-shopping"></i></span>
+            <span class="text-white">Shop<span class="text-primary">Ease</span></span>
+          </a>
+          <p class="text-secondary small pe-lg-4 mb-4">
+            ShopEase provides reliable e-commerce shopping with transparent pricing, genuine products, and swift customer care.
+          </p>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5>Navigation</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop All</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="offers.html">Deals & Offers</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 col-6">
+          <h5>Customer Care</h5>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="cart.html">View Cart</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5>Support</h5>
+          <p class="small text-secondary mb-2">Questions or inquiries? Reach our 24/7 helpline.</p>
+          <div class="fw-bold text-white"><i class="fa-solid fa-phone me-2 text-primary"></i>1-800-SHOPEASE</div>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex justify-content-between align-items-center">
+        <div>&copy; 2026 ShopEase E-Commerce. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script>
+    let currentCategory = 'all';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Parse query params (e.g. ?category=Electronics or ?search=shoes)
+      const urlParams = new URLSearchParams(window.location.search);
+      const categoryParam = urlParams.get('category');
+      const searchParam = urlParams.get('search');
+      const sortParam = urlParams.get('sort');
+
+      if (categoryParam) {
+        currentCategory = categoryParam;
+        // update active button in list
+        document.querySelectorAll('#filter-category-list button').forEach(btn => {
+          if (btn.dataset.category.toLowerCase() === categoryParam.toLowerCase()) {
+            btn.classList.add('active');
+            btn.classList.remove('bg-light');
+          } else {
+            btn.classList.remove('active');
+          }
+        });
+        document.getElementById('breadcrumb-current').textContent = `Shop - ${categoryParam}`;
+      }
+
+      if (searchParam) {
+        document.getElementById('sidebar-search-input').value = searchParam;
+        const navInput = document.getElementById('nav-search-input');
+        if (navInput) navInput.value = searchParam;
+      }
+
+      if (sortParam) {
+        const sortSelect = document.getElementById('sort-select');
+        if (sortSelect) sortSelect.value = sortParam;
+      }
+
+      applyFilters();
+
+      // Hook up sidebar search input enter key
+      document.getElementById('sidebar-search-input').addEventListener('keyup', (e) => {
+        if (e.key === 'Enter') applyFilters();
+      });
+    });
+
+    function selectCategoryFilter(catName, btnEl) {
+      currentCategory = catName;
+      document.querySelectorAll('#filter-category-list button').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      applyFilters();
+    }
+
+    function resetAllFilters() {
+      currentCategory = 'all';
+      document.querySelectorAll('#filter-category-list button').forEach(b => {
+        if (b.dataset.category === 'all') b.classList.add('active');
+        else b.classList.remove('active');
+      });
+      document.getElementById('sidebar-search-input').value = '';
+      const navInput = document.getElementById('nav-search-input');
+      if (navInput) navInput.value = '';
+      document.getElementById('priceAll').checked = true;
+      document.getElementById('filter-min-rating').value = '0';
+      document.getElementById('filter-in-stock').checked = false;
+      document.getElementById('sort-select').value = 'featured';
+
+      // Clean URL without refresh
+      window.history.pushState({}, '', 'shop.html');
+      document.getElementById('breadcrumb-current').textContent = 'Shop All Products';
+
+      applyFilters();
+    }
+
+    function applyFilters() {
+      let filtered = [...getAllProducts()];
+
+      // 1. Keyword search filter
+      const searchKeyword = (document.getElementById('sidebar-search-input').value || '').trim().toLowerCase();
+      if (searchKeyword) {
+        filtered = filtered.filter(p => 
+          p.name.toLowerCase().includes(searchKeyword) ||
+          p.description.toLowerCase().includes(searchKeyword) ||
+          p.category.toLowerCase().includes(searchKeyword)
+        );
+      }
+
+      // 2. Category filter
+      if (currentCategory && currentCategory.toLowerCase() !== 'all') {
+        filtered = filtered.filter(p => p.category.toLowerCase() === currentCategory.toLowerCase());
+      }
+
+      // 3. Price Filter (INR ranges)
+      const priceRadio = document.querySelector('input[name="priceFilter"]:checked');
+      if (priceRadio) {
+        const val = priceRadio.value;
+        if (val === 'under50') filtered = filtered.filter(p => p.sellingPrice < 5000);
+        else if (val === '50to100') filtered = filtered.filter(p => p.sellingPrice >= 5000 && p.sellingPrice <= 10000);
+        else if (val === '100to150') filtered = filtered.filter(p => p.sellingPrice >= 10000 && p.sellingPrice <= 15000);
+        else if (val === 'over150') filtered = filtered.filter(p => p.sellingPrice > 15000);
+      }
+
+      // 4. Rating filter
+      const minRating = parseFloat(document.getElementById('filter-min-rating').value) || 0;
+      if (minRating > 0) {
+        filtered = filtered.filter(p => p.rating >= minRating);
+      }
+
+      // 5. In Stock filter
+      const inStockOnly = document.getElementById('filter-in-stock').checked;
+      if (inStockOnly) {
+        filtered = filtered.filter(p => p.stock > 0);
+      }
+
+      // 6. Sorting
+      const sortBy = document.getElementById('sort-select').value;
+      if (sortBy === 'price-asc') {
+        filtered.sort((a, b) => a.sellingPrice - b.sellingPrice);
+      } else if (sortBy === 'price-desc') {
+        filtered.sort((a, b) => b.sellingPrice - a.sellingPrice);
+      } else if (sortBy === 'rating-desc') {
+        filtered.sort((a, b) => b.rating - a.rating);
+      } else if (sortBy === 'newest') {
+        filtered.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
+      } else if (sortBy === 'featured') {
+        filtered.sort((a, b) => (b.isFeatured ? 1 : 0) - (a.isFeatured ? 1 : 0));
+      }
+
+      renderShopResults(filtered);
+    }
+
+    function renderShopResults(products) {
+      const grid = document.getElementById('shop-products-grid');
+      const emptyState = document.getElementById('shop-empty-state');
+      const countDisplay = document.getElementById('product-count-display');
+      const activeFilterWrap = document.getElementById('active-filter-badge-wrap');
+
+      countDisplay.textContent = products.length;
+
+      // Active filter pill
+      if (currentCategory && currentCategory !== 'all') {
+        activeFilterWrap.innerHTML = `
+          <span class="badge bg-primary-subtle text-primary border border-primary-subtle py-1 px-2 rounded-pill small">
+            ${currentCategory} <i class="fa-solid fa-xmark ms-1 cursor-pointer" onclick="selectCategoryFilter('all')"></i>
+          </span>
+        `;
+      } else {
+        activeFilterWrap.innerHTML = '';
+      }
+
+      if (products.length === 0) {
+        grid.innerHTML = '';
+        emptyState.style.display = 'block';
+      } else {
+        emptyState.style.display = 'none';
+        grid.innerHTML = products.map(p => renderProductCard(p, { colClass: 'col-lg-4 col-md-6 col-sm-6 mb-4' })).join('');
+      }
+    }
+  </script>
+</body>
+</html>

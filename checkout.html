@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Checkout - ShopEase</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-announcement-bar text-center">
+    <div class="container">
+      <span><i class="fa-solid fa-lock me-1 text-success"></i> 256-Bit SSL Encrypted Demonstration Checkout • Fast & Reliable Delivery</span>
+    </div>
+  </div>
+
+  <!-- Main Navbar -->
+  <header class="main-navbar">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg navbar-light p-0">
+        <a class="navbar-brand" href="index.html">
+          <span class="brand-badge"><i class="fa-solid fa-bag-shopping"></i></span>
+          Shop<span>Ease</span>
+        </a>
+
+        <div class="ms-auto d-flex align-items-center gap-3">
+          <span class="text-muted small d-none d-sm-inline"><i class="fa-solid fa-shield-halved text-success me-1"></i> Safe & Secure Demo</span>
+          <a href="cart.html" class="btn btn-outline-secondary btn-sm rounded-pill">
+            <i class="fa-solid fa-arrow-left me-1"></i> Back to Cart
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Breadcrumbs -->
+  <div class="bg-white border-bottom py-3 mb-4">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0 small">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item"><a href="cart.html">Cart</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Checkout</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Checkout Area -->
+  <main class="container mb-5">
+    <!-- Empty Cart Warning -->
+    <div id="checkout-empty-warning" class="empty-state-box my-4" style="display: none;">
+      <div class="empty-state-icon">
+        <i class="fa-solid fa-bag-shopping"></i>
+      </div>
+      <h3 class="fw-bold mb-2">No Items in Cart</h3>
+      <p class="text-muted mb-4 max-w-400 mx-auto">You do not have any items in your cart to checkout. Please add products first.</p>
+      <a href="shop.html" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold">
+        <i class="fa-solid fa-store me-1"></i> Browse Products
+      </a>
+    </div>
+
+    <!-- Active Checkout Form & Summary -->
+    <div id="checkout-main-content" class="row g-4">
+      <!-- Shipping & Customer Form (Col 7) -->
+      <div class="col-lg-7">
+        <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+          <h4 class="fw-bold mb-3 d-flex align-items-center gap-2">
+            <span class="badge bg-primary rounded-circle p-2 fs-6">1</span>
+            Customer & Delivery Information
+          </h4>
+          <p class="text-muted small mb-4">Please fill in your shipping address details accurately to guarantee on-time delivery.</p>
+
+          <form id="checkout-form" novalidate onsubmit="handlePlaceOrder(event)">
+            <div class="row g-3">
+              <!-- Full Name -->
+              <div class="col-md-6">
+                <label for="cust-name" class="form-label small fw-bold text-secondary">Full Name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="cust-name" placeholder="John Doe" required>
+                <div class="invalid-feedback">Please enter your full name.</div>
+              </div>
+
+              <!-- Email -->
+              <div class="col-md-6">
+                <label for="cust-email" class="form-label small fw-bold text-secondary">Email Address <span class="text-danger">*</span></label>
+                <input type="email" class="form-control" id="cust-email" placeholder="john@example.com" required>
+                <div class="invalid-feedback">Please enter a valid email address.</div>
+              </div>
+
+              <!-- Phone -->
+              <div class="col-md-6">
+                <label for="cust-phone" class="form-label small fw-bold text-secondary">Phone Number <span class="text-danger">*</span></label>
+                <input type="tel" class="form-control" id="cust-phone" placeholder="+1 (555) 000-0000" required>
+                <div class="invalid-feedback">Please enter your contact phone number.</div>
+              </div>
+
+              <!-- PIN / Postal Code -->
+              <div class="col-md-6">
+                <label for="cust-pincode" class="form-label small fw-bold text-secondary">PIN / Postal Code <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="cust-pincode" placeholder="10001 or 560001" required>
+                <div class="invalid-feedback">Please enter a valid postal/PIN code.</div>
+              </div>
+
+              <!-- Street Address -->
+              <div class="col-12">
+                <label for="cust-address" class="form-label small fw-bold text-secondary">Street Address <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="cust-address" placeholder="Flat / House No., Apartment, Street Area" required>
+                <div class="invalid-feedback">Please enter your complete street address.</div>
+              </div>
+
+              <!-- City -->
+              <div class="col-md-6">
+                <label for="cust-city" class="form-label small fw-bold text-secondary">City <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="cust-city" placeholder="e.g. New York or Mumbai" required>
+                <div class="invalid-feedback">Please specify your city.</div>
+              </div>
+
+              <!-- State -->
+              <div class="col-md-6">
+                <label for="cust-state" class="form-label small fw-bold text-secondary">State / Province <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="cust-state" placeholder="e.g. NY or Karnataka" required>
+                <div class="invalid-feedback">Please specify your state.</div>
+              </div>
+            </div>
+
+            <!-- Payment Method Demo Selector (2) -->
+            <h4 class="fw-bold mt-5 mb-3 d-flex align-items-center gap-2">
+              <span class="badge bg-primary rounded-circle p-2 fs-6">2</span>
+              Payment Method (Demonstration)
+            </h4>
+            <div class="alert alert-info py-2 px-3 small mb-3">
+              <i class="fa-solid fa-circle-info me-1"></i> Demonstration mode: No actual credit card charge or payment details required.
+            </div>
+
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <div class="payment-option-card selected text-center h-100" onclick="selectPaymentMethod('cod', this)">
+                  <i class="fa-solid fa-money-bill-wave fs-4 text-success mb-2 d-block"></i>
+                  <span class="fw-bold d-block small">Cash on Delivery</span>
+                  <small class="text-muted" style="font-size: 0.75rem;">Pay when you receive</small>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="payment-option-card text-center h-100" onclick="selectPaymentMethod('card', this)">
+                  <i class="fa-regular fa-credit-card fs-4 text-primary mb-2 d-block"></i>
+                  <span class="fw-bold d-block small">Mock Card Pay</span>
+                  <small class="text-muted" style="font-size: 0.75rem;">Instant simulation</small>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="payment-option-card text-center h-100" onclick="selectPaymentMethod('upi', this)">
+                  <i class="fa-solid fa-mobile-screen fs-4 text-warning mb-2 d-block"></i>
+                  <span class="fw-bold d-block small">UPI / Net Banking</span>
+                  <small class="text-muted" style="font-size: 0.75rem;">Fast demo transfer</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-check mb-4">
+              <input class="form-check-input" type="checkbox" id="termsCheck" required checked>
+              <label class="form-check-label small text-muted" for="termsCheck">
+                I agree to the ShopEase demonstration Terms of Service and Privacy Policy.
+              </label>
+              <div class="invalid-feedback">You must agree before placing an order.</div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill fw-bold fs-6 shadow">
+              <i class="fa-solid fa-circle-check me-2"></i> Place Demonstration Order
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Order Summary Sidebar (Col 5) -->
+      <div class="col-lg-5">
+        <div class="order-summary-card p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+            <h5 class="fw-bold mb-0">Your Order</h5>
+            <span class="badge bg-light text-primary fw-bold" id="checkout-badge-count">0 items</span>
+          </div>
+
+          <!-- Items Mini List -->
+          <div id="checkout-items-list" class="mb-3" style="max-height: 280px; overflow-y: auto;">
+            <!-- Injected dynamically -->
+          </div>
+
+          <!-- Calculations -->
+          <div class="border-top pt-3">
+            <div class="d-flex justify-content-between mb-2 small text-secondary">
+              <span>Items Subtotal:</span>
+              <span class="text-dark fw-semibold" id="chk-subtotal">₹0</span>
+            </div>
+
+            <div class="d-flex justify-content-between mb-2 small text-success" id="chk-discount-row" style="display: none;">
+              <span>Promo Savings:</span>
+              <span class="fw-bold" id="chk-discount">-₹0</span>
+            </div>
+
+            <div class="d-flex justify-content-between mb-2 small text-secondary">
+              <span>Standard Shipping:</span>
+              <span class="text-dark fw-semibold" id="chk-shipping">FREE</span>
+            </div>
+
+            <div class="d-flex justify-content-between mb-3 small text-secondary">
+              <span>Sales Tax (5%):</span>
+              <span class="text-dark fw-semibold" id="chk-tax">₹0</span>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-baseline border-top pt-3 mb-2">
+              <span class="fs-6 fw-bold text-dark">Total Amount:</span>
+              <span class="fs-4 fw-bolder text-primary" id="chk-total">₹0</span>
+            </div>
+          </div>
+
+          <div class="p-3 bg-light rounded-3 mt-3">
+            <div class="d-flex align-items-center gap-2 small text-muted">
+              <i class="fa-solid fa-truck-fast text-primary fs-5"></i>
+              <div>
+                <strong>Estimated Delivery</strong>
+                <div>3 - 5 Business Days with tracking</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Mock Order Confirmation Modal -->
+  <div class="modal fade" id="orderConfirmModal" tabindex="-1" aria-labelledby="orderConfirmModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-body p-5 text-center">
+          <div class="mb-4">
+            <div class="rounded-circle d-inline-flex align-items-center justify-content-center shadow-sm" style="width: 80px; height: 80px; background-color: #F8BBD0; color: #AD647D;">
+              <i class="fa-solid fa-check fs-1"></i>
+            </div>
+          </div>
+
+          <h2 class="fw-bold text-dark mb-1">Order Confirmed!</h2>
+          <p class="text-muted mb-4">Thank you for your demonstration purchase at ShopEase. Your order has been placed successfully.</p>
+
+          <div class="card bg-light border-0 rounded-4 p-4 text-start mb-4">
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <small class="text-uppercase text-secondary fw-bold" style="font-size: 0.75rem;">Order Number</small>
+                <div class="fw-bold fs-6 text-primary" id="modal-order-id">SE-948201</div>
+              </div>
+              <div class="col-sm-6">
+                <small class="text-uppercase text-secondary fw-bold" style="font-size: 0.75rem;">Payment Method</small>
+                <div class="fw-bold fs-6 text-dark" id="modal-payment-method">Cash on Delivery (Demo)</div>
+              </div>
+              <div class="col-sm-6">
+                <small class="text-uppercase text-secondary fw-bold" style="font-size: 0.75rem;">Delivery Recipient</small>
+                <div class="fw-semibold text-dark" id="modal-recipient-info">Customer Name</div>
+              </div>
+              <div class="col-sm-6">
+                <small class="text-uppercase text-secondary fw-bold" style="font-size: 0.75rem;">Estimated Arrival</small>
+                <div class="fw-semibold text-success" id="modal-delivery-date">Within 3-5 Business Days</div>
+              </div>
+              <div class="col-12 border-top pt-2">
+                <small class="text-uppercase text-secondary fw-bold" style="font-size: 0.75rem;">Total Paid</small>
+                <div class="fw-bolder fs-5 text-primary" id="modal-order-total">₹0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-center gap-3">
+            <a href="shop.html" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold">
+              <i class="fa-solid fa-bag-shopping me-1"></i> Continue Shopping
+            </a>
+            <a href="index.html" class="btn btn-outline-secondary rounded-pill px-4 py-2 fw-semibold">
+              Back to Home
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container text-center py-4">
+      <p class="small text-secondary mb-0">&copy; 2026 ShopEase E-Commerce. Demonstration checkout page.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script>
+    let selectedPayment = 'Cash on Delivery (₹ INR)';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCheckoutView();
+      prefillCustomerData();
+    });
+
+    function prefillCustomerData() {
+      const user = getCurrentUser();
+      if (user) {
+        if (user.name) document.getElementById('cust-name').value = user.name;
+        if (user.email) document.getElementById('cust-email').value = user.email;
+        if (user.phone) document.getElementById('cust-phone').value = user.phone;
+        if (user.address) document.getElementById('cust-address').value = user.address;
+        if (user.city) document.getElementById('cust-city').value = user.city;
+        if (user.state) document.getElementById('cust-state').value = user.state;
+        if (user.pincode) document.getElementById('cust-pincode').value = user.pincode;
+      }
+    }
+
+    function selectPaymentMethod(type, el) {
+      document.querySelectorAll('.payment-option-card').forEach(c => c.classList.remove('selected'));
+      if (el) el.classList.add('selected');
+
+      if (type === 'cod') selectedPayment = 'Cash on Delivery (₹ INR)';
+      else if (type === 'card') selectedPayment = 'Cards / RuPay (₹ INR Demo)';
+      else if (type === 'upi') selectedPayment = 'UPI / Net Banking (₹ INR Demo)';
+    }
+
+    function renderCheckoutView() {
+      const cart = getCart();
+      const emptyWarning = document.getElementById('checkout-empty-warning');
+      const mainContent = document.getElementById('checkout-main-content');
+      const itemsContainer = document.getElementById('checkout-items-list');
+      const badgeCount = document.getElementById('checkout-badge-count');
+
+      if (!cart || cart.length === 0) {
+        emptyWarning.style.display = 'block';
+        mainContent.style.display = 'none';
+        return;
+      }
+
+      emptyWarning.style.display = 'none';
+      mainContent.style.display = 'flex';
+
+      badgeCount.textContent = `${getCartCount()} items`;
+
+      let itemsHtml = '';
+      let subtotal = 0;
+
+      cart.forEach(item => {
+        const prod = getProductById(item.productId);
+        if (!prod) return;
+
+        const lineTotal = prod.sellingPrice * item.quantity;
+        subtotal += lineTotal;
+
+        itemsHtml += `
+          <div class="d-flex align-items-center gap-3 py-2 border-bottom">
+            <img src="${prod.image}" alt="${prod.name}" class="rounded-2" style="width: 48px; height: 48px; object-fit: cover;" onerror="handleImageError(this)">
+            <div class="flex-grow-1 overflow-hidden">
+              <h6 class="mb-0 text-truncate small fw-bold text-dark">${prod.name}</h6>
+              <small class="text-muted">Qty: ${item.quantity} × ${formatPrice(prod.sellingPrice)}</small>
+            </div>
+            <div class="text-end fw-bold small text-dark">${formatPrice(lineTotal)}</div>
+          </div>
+        `;
+      });
+
+      itemsContainer.innerHTML = itemsHtml;
+
+      const shipping = subtotal >= 5000 ? 0 : 924;
+      const tax = subtotal * 0.05;
+      const total = subtotal + shipping + tax;
+
+      document.getElementById('chk-subtotal').textContent = formatPrice(subtotal);
+      document.getElementById('chk-shipping').innerHTML = shipping === 0 ? '<span class="text-success fw-bold">FREE</span>' : formatPrice(shipping);
+      document.getElementById('chk-tax').textContent = formatPrice(tax);
+      document.getElementById('chk-total').textContent = formatPrice(total);
+    }
+
+    function handlePlaceOrder(event) {
+      event.preventDefault();
+      const form = document.getElementById('checkout-form');
+
+      if (!form.checkValidity()) {
+        form.classList.add('was-validated');
+        showToast('Required Information', 'Please fill in all mandatory fields.', 'danger');
+        return;
+      }
+
+      const cart = getCart();
+      if (!cart || cart.length === 0) {
+        showToast('Cart Empty', 'No items in cart to order.', 'warning');
+        return;
+      }
+
+      const name = document.getElementById('cust-name').value.trim();
+      const email = document.getElementById('cust-email').value.trim();
+      const city = document.getElementById('cust-city').value.trim();
+      const orderTotal = document.getElementById('chk-total').textContent;
+      const randomOrderId = 'SE-' + Math.floor(100000 + Math.random() * 900000);
+
+      // Populate confirmation modal
+      document.getElementById('modal-order-id').textContent = randomOrderId;
+      document.getElementById('modal-payment-method').textContent = selectedPayment;
+      document.getElementById('modal-recipient-info').textContent = `${name} (${email}, ${city})`;
+      document.getElementById('modal-order-total').textContent = orderTotal;
+
+      // Calculate arrival date (3 business days ahead)
+      const arrival = new Date();
+      arrival.setDate(arrival.getDate() + 3);
+      const options = { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' };
+      document.getElementById('modal-delivery-date').textContent = arrival.toLocaleDateString('en-IN', options);
+
+      // Save order in history demo & backend
+      const orderRecord = {
+        orderId: randomOrderId,
+        date: new Date().toISOString(),
+        createdAt: new Date().toISOString(),
+        customer: { name, email, city },
+        items: cart.map(item => {
+          const prod = getProductById(item.productId);
+          return prod ? { productId: prod.id, name: prod.name, quantity: item.quantity, price: prod.sellingPrice } : null;
+        }).filter(Boolean),
+        paymentMethod: selectedPayment,
+        currency: 'INR',
+        currencySymbol: '₹',
+        total: orderTotal,
+        itemsCount: getCartCount(),
+        status: 'Processing'
+      };
+      try {
+        const orders = JSON.parse(localStorage.getItem('shopease_orders') || '[]');
+        orders.unshift(orderRecord);
+        localStorage.setItem('shopease_orders', JSON.stringify(orders));
+      } catch (e) {
+        // ignore
+      }
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(orderRecord)
+        }).catch(() => {});
+      }
+
+      // Clear cart
+      clearCart();
+
+      // Show modal
+      const modalEl = document.getElementById('orderConfirmModal');
+      const bsModal = new bootstrap.Modal(modalEl);
+      bsModal.show();
+    }
+  </script>
+</body>
+</html>

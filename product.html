@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details - ShopEase</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-announcement-bar text-center">
+    <div class="container">
+      <span><i class="fa-solid fa-truck-fast me-1 text-warning"></i> Fast 2-Day Express Shipping available on this product! <a href="shop.html">Browse more</a></span>
+    </div>
+  </div>
+
+  <!-- Main Navbar -->
+  <header class="main-navbar">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg navbar-light p-0">
+        <a class="navbar-brand" href="index.html">
+          <span class="brand-badge"><i class="fa-solid fa-bag-shopping"></i></span>
+          Shop<span>Ease</span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars fs-4"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+            <li class="nav-item"><a class="nav-link" href="offers.html">Offers</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+
+          <!-- Search Form -->
+          <form class="navbar-search-form navbar-search-wrap me-lg-3 my-2 my-lg-0" action="shop.html" method="GET">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input class="form-control" type="search" name="search" placeholder="Search products..." aria-label="Search">
+            <button class="btn btn-primary search-btn" type="submit">Search</button>
+          </form>
+
+          <!-- Action Icons & Auth -->
+          <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+            <a href="wishlist.html" class="nav-action-btn" title="View Wishlist">
+              <i class="fa-regular fa-heart"></i>
+              <span class="nav-count-badge wishlist-count-badge" style="display: none;">0</span>
+            </a>
+
+            <a href="cart.html" class="nav-action-btn" title="View Cart">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span class="nav-count-badge cart-count-badge" style="display: none;">0</span>
+            </a>
+
+            <div id="navbar-auth-links" class="ms-1">
+              <a href="login.html" class="btn btn-outline-primary btn-sm fw-semibold">
+                <i class="fa-regular fa-user me-1"></i> Log In
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Breadcrumbs -->
+  <div class="bg-white border-bottom py-3 mb-4">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0 small" id="details-breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item"><a href="shop.html">Shop</a></li>
+          <li class="breadcrumb-item" id="breadcrumb-category"><a href="#">Category</a></li>
+          <li class="breadcrumb-item active" aria-current="page" id="breadcrumb-title">Product Details</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="container mb-5">
+    <!-- Invalid Product Error State -->
+    <div id="product-not-found" class="empty-state-box my-5" style="display: none;">
+      <div class="empty-state-icon text-warning">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 class="fw-bold mb-2">Product Not Found</h3>
+      <p class="text-muted mb-4 max-w-400 mx-auto">The requested product ID does not exist or has been removed from our catalog. Check out our latest products below.</p>
+      <a href="shop.html" class="btn btn-primary rounded-pill px-4 py-2 fw-semibold">
+        <i class="fa-solid fa-bag-shopping me-1"></i> Browse Shop Catalog
+      </a>
+    </div>
+
+    <!-- Product Details Content -->
+    <div id="product-details-wrapper">
+      <div class="row g-5">
+        <!-- Left Column: Product Image Gallery -->
+        <div class="col-lg-6">
+          <div class="product-gallery-main p-3 mb-3">
+            <img id="detail-img" src="" alt="Product Image" class="img-fluid" onerror="handleImageError(this)">
+          </div>
+          <div class="d-flex gap-2 justify-content-center">
+            <div class="border rounded-3 p-1 bg-white cursor-pointer shadow-sm" style="width: 70px; height: 70px;">
+              <img id="detail-thumb" src="" alt="Thumbnail" class="w-100 h-100 object-fit-cover rounded-2" onerror="handleImageError(this)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Product Info & Actions -->
+        <div class="col-lg-6">
+          <!-- Category & Stock Status -->
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="badge bg-light text-primary text-uppercase fw-bold px-3 py-2 rounded-pill" id="detail-category">
+              CATEGORY
+            </span>
+            <span class="fw-semibold small" id="detail-stock-badge">
+              <!-- Stock badge -->
+            </span>
+          </div>
+
+          <!-- Title -->
+          <h1 class="h2 fw-bold text-dark mb-2" id="detail-title">Product Name</h1>
+
+          <!-- Ratings & Reviews -->
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <div id="detail-stars" class="d-flex gap-1"></div>
+            <span class="fw-bold text-dark" id="detail-rating-score">4.5</span>
+            <span class="text-muted small" id="detail-review-count">(120 customer reviews)</span>
+          </div>
+
+          <!-- Price & Discounts -->
+          <div class="d-flex align-items-baseline gap-3 p-3 bg-light rounded-4 mb-4">
+            <span class="fs-2 fw-bolder text-primary" id="detail-selling-price">₹0</span>
+            <span class="text-muted text-decoration-line-through fs-5" id="detail-original-price">₹0</span>
+            <span class="badge bg-danger rounded-pill px-3 py-2 fw-semibold" id="detail-discount-badge">-0% OFF</span>
+          </div>
+
+          <!-- Description -->
+          <p class="text-secondary mb-4 leading-relaxed" id="detail-description">
+            Product detailed overview goes here.
+          </p>
+
+          <!-- Key Features -->
+          <div class="mb-4">
+            <h6 class="fw-bold text-dark text-uppercase small mb-2" style="letter-spacing: 0.5px;">Highlights & Features</h6>
+            <div id="detail-features-list">
+              <!-- Bullets injected dynamically -->
+            </div>
+          </div>
+
+          <!-- Quantity & Purchase CTAs -->
+          <div class="p-4 border rounded-4 bg-white shadow-sm mb-4">
+            <div class="row align-items-center g-3 mb-3">
+              <div class="col-auto">
+                <label class="form-label small fw-bold text-secondary text-uppercase mb-0">Quantity:</label>
+              </div>
+              <div class="col-auto">
+                <div class="quantity-control">
+                  <button type="button" onclick="changeDetailQty(-1)"><i class="fa-solid fa-minus fs-7"></i></button>
+                  <input type="text" id="detail-qty-input" value="1" readonly>
+                  <button type="button" onclick="changeDetailQty(1)"><i class="fa-solid fa-plus fs-7"></i></button>
+                </div>
+              </div>
+              <div class="col text-end">
+                <button type="button" class="btn btn-outline-danger btn-sm rounded-pill px-3" id="detail-wishlist-btn" onclick="handleDetailWishlistToggle()">
+                  <i class="fa-regular fa-heart me-1"></i> Wishlist
+                </button>
+              </div>
+            </div>
+
+            <div class="row g-2">
+              <div class="col-sm-6">
+                <button class="btn btn-primary w-100 py-3 rounded-pill fw-bold shadow-sm" onclick="handleDetailAddToCart()">
+                  <i class="fa-solid fa-cart-plus me-2"></i> Add to Cart
+                </button>
+              </div>
+              <div class="col-sm-6">
+                <button class="btn btn-warning text-dark w-100 py-3 rounded-pill fw-bold shadow-sm" onclick="handleDetailBuyNow()">
+                  <i class="fa-solid fa-bolt me-2"></i> Buy Now
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trust Badges Box -->
+          <div class="row g-2 text-center text-secondary small">
+            <div class="col-4 border-end">
+              <i class="fa-solid fa-truck-ramp-box fs-5 text-primary mb-1 d-block"></i>
+              <span>Free 2-Day Delivery</span>
+            </div>
+            <div class="col-4 border-end">
+              <i class="fa-solid fa-rotate-left fs-5 text-primary mb-1 d-block"></i>
+              <span>7-Day Replacement</span>
+            </div>
+            <div class="col-4">
+              <i class="fa-solid fa-shield-check fs-5 text-primary mb-1 d-block"></i>
+              <span>1-Year Warranty</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related Products Section -->
+      <section class="mt-5 pt-5 border-top">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+          <div>
+            <span class="text-primary fw-bold text-uppercase small">Similar Styles</span>
+            <h3 class="fw-bold mb-0">Related Products</h3>
+          </div>
+          <a href="shop.html" class="btn btn-outline-primary btn-sm rounded-pill fw-semibold">
+            See More <i class="fa-solid fa-arrow-right ms-1"></i>
+          </a>
+        </div>
+
+        <div class="row" id="related-products-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4 col-md-6">
+          <a class="navbar-brand text-white mb-3 d-inline-flex" href="index.html">
+            <span class="brand-badge"><i class="fa-solid fa-bag-shopping"></i></span>
+            <span class="text-white">Shop<span class="text-primary">Ease</span></span>
+          </a>
+          <p class="text-secondary small pe-lg-4 mb-4">
+            Curated premium products with fast shipping, honest warranties, and simple customer-first returns.
+          </p>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5>Pages</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop All</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="offers.html">Special Offers</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 col-6">
+          <h5>Help & Support</h5>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="cart.html">View Cart</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5>Need Assistance?</h5>
+          <p class="small text-secondary mb-2">Our customer care is ready 24 hours a day, 7 days a week.</p>
+          <a href="contact.html" class="btn btn-outline-light btn-sm rounded-pill">Contact Customer Care</a>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex justify-content-between align-items-center">
+        <div>&copy; 2026 ShopEase E-Commerce. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script>
+    let currentProduct = null;
+    let selectedQty = 1;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = urlParams.get('id');
+
+      if (!productId) {
+        showNotFound();
+        return;
+      }
+
+      currentProduct = getProductById(productId);
+
+      if (!currentProduct) {
+        showNotFound();
+        return;
+      }
+
+      renderProductDetails(currentProduct);
+    });
+
+    function showNotFound() {
+      document.getElementById('product-not-found').style.display = 'block';
+      document.getElementById('product-details-wrapper').style.display = 'none';
+      document.getElementById('breadcrumb-title').textContent = 'Not Found';
+    }
+
+    function renderProductDetails(p) {
+      document.getElementById('product-not-found').style.display = 'none';
+      document.getElementById('product-details-wrapper').style.display = 'block';
+
+      // Update document title
+      document.title = `${p.name} - ShopEase`;
+
+      // Breadcrumbs
+      const catBreadcrumb = document.getElementById('breadcrumb-category');
+      catBreadcrumb.innerHTML = `<a href="shop.html?category=${encodeURIComponent(p.category)}">${p.category}</a>`;
+      document.getElementById('breadcrumb-title').textContent = p.name;
+
+      // Images
+      document.getElementById('detail-img').src = p.image;
+      document.getElementById('detail-thumb').src = p.image;
+
+      // Details
+      document.getElementById('detail-category').textContent = p.category;
+      document.getElementById('detail-title').textContent = p.name;
+      document.getElementById('detail-description').textContent = p.description;
+
+      // Ratings
+      document.getElementById('detail-stars').innerHTML = renderStarRating(p.rating);
+      document.getElementById('detail-rating-score').textContent = p.rating.toFixed(1);
+      document.getElementById('detail-review-count').textContent = `(${p.reviewCount} customer reviews)`;
+
+      // Pricing
+      document.getElementById('detail-selling-price').textContent = formatPrice(p.sellingPrice);
+      const origPriceEl = document.getElementById('detail-original-price');
+      const discountBadge = document.getElementById('detail-discount-badge');
+      const discount = getDiscountPercentage(p.originalPrice, p.sellingPrice);
+
+      if (discount > 0) {
+        origPriceEl.textContent = formatPrice(p.originalPrice);
+        origPriceEl.style.display = 'inline';
+        discountBadge.textContent = `-${discount}% OFF`;
+        discountBadge.style.display = 'inline-block';
+      } else {
+        origPriceEl.style.display = 'none';
+        discountBadge.style.display = 'none';
+      }
+
+      // Stock badge
+      const stockBadge = document.getElementById('detail-stock-badge');
+      if (p.stock <= 5) {
+        stockBadge.className = 'fw-bold text-danger';
+        stockBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation me-1"></i> Only ${p.stock} left in stock!`;
+      } else {
+        stockBadge.className = 'fw-bold text-success';
+        stockBadge.innerHTML = `<i class="fa-solid fa-check-circle me-1"></i> In Stock (${p.stock} available)`;
+      }
+
+      // Features list
+      const featuresContainer = document.getElementById('detail-features-list');
+      if (p.features && p.features.length) {
+        featuresContainer.innerHTML = p.features.map(feat => `
+          <div class="feature-bullet-item">
+            <i class="fa-solid fa-circle-check"></i>
+            <span>${feat}</span>
+          </div>
+        `).join('');
+      } else {
+        featuresContainer.innerHTML = '<p class="text-muted small">Standard brand manufacturer warranty included.</p>';
+      }
+
+      // Wishlist button state
+      updateDetailWishlistButton();
+
+      // Render Related Products (same category, excluding this one)
+      const related = getAllProducts()
+        .filter(item => item.category === p.category && item.id !== p.id)
+        .slice(0, 4);
+
+      const relatedGrid = document.getElementById('related-products-grid');
+      if (relatedGrid) {
+        if (related.length > 0) {
+          relatedGrid.innerHTML = related.map(prod => renderProductCard(prod, { colClass: 'col-lg-3 col-md-6 col-sm-6 mb-4' })).join('');
+        } else {
+          // Fallback to top featured if not enough in same category
+          const fallback = getFeaturedProducts(4).filter(item => item.id !== p.id);
+          relatedGrid.innerHTML = fallback.map(prod => renderProductCard(prod, { colClass: 'col-lg-3 col-md-6 col-sm-6 mb-4' })).join('');
+        }
+      }
+    }
+
+    function changeDetailQty(delta) {
+      if (!currentProduct) return;
+      const input = document.getElementById('detail-qty-input');
+      let val = parseInt(input.value, 10) || 1;
+      val += delta;
+      if (val < 1) val = 1;
+      if (val > currentProduct.stock) {
+        val = currentProduct.stock;
+        showToast('Stock Limit', `Only ${currentProduct.stock} items currently available.`, 'warning');
+      }
+      input.value = val;
+      selectedQty = val;
+    }
+
+    function updateDetailWishlistButton() {
+      if (!currentProduct) return;
+      const btn = document.getElementById('detail-wishlist-btn');
+      const isWish = isInWishlist(currentProduct.id);
+      if (isWish) {
+        btn.classList.replace('btn-outline-danger', 'btn-danger');
+        btn.innerHTML = '<i class="fa-solid fa-heart me-1"></i> In Wishlist';
+      } else {
+        btn.classList.replace('btn-danger', 'btn-outline-danger');
+        btn.innerHTML = '<i class="fa-regular fa-heart me-1"></i> Wishlist';
+      }
+    }
+
+    function handleDetailWishlistToggle() {
+      if (!currentProduct) return;
+      toggleWishlist(currentProduct.id);
+      updateDetailWishlistButton();
+    }
+
+    function handleDetailAddToCart() {
+      if (!currentProduct) return;
+      const input = document.getElementById('detail-qty-input');
+      const qty = parseInt(input.value, 10) || 1;
+      addToCart(currentProduct.id, qty, true);
+    }
+
+    function handleDetailBuyNow() {
+      if (!currentProduct) return;
+      const input = document.getElementById('detail-qty-input');
+      const qty = parseInt(input.value, 10) || 1;
+      addToCart(currentProduct.id, qty, false);
+      window.location.href = 'checkout.html';
+    }
+  </script>
+</body>
+</html>

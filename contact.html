@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - ShopEase Support</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-announcement-bar text-center">
+    <div class="container">
+      <span><i class="fa-solid fa-headset me-1 text-warning"></i> Customer Support available 24 hours a day, 7 days a week. We're here to help!</span>
+    </div>
+  </div>
+
+  <!-- Main Navbar -->
+  <header class="main-navbar">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg navbar-light p-0">
+        <a class="navbar-brand" href="index.html">
+          <span class="brand-badge"><i class="fa-solid fa-bag-shopping"></i></span>
+          Shop<span>Ease</span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="fa-solid fa-bars fs-4"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+            <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+            <li class="nav-item"><a class="nav-link" href="offers.html">Offers</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+          </ul>
+
+          <form class="navbar-search-form navbar-search-wrap me-lg-3 my-2 my-lg-0" action="shop.html" method="GET">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input class="form-control" type="search" name="search" placeholder="Search products..." aria-label="Search">
+            <button class="btn btn-primary search-btn" type="submit">Search</button>
+          </form>
+
+          <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+            <a href="wishlist.html" class="nav-action-btn" title="View Wishlist">
+              <i class="fa-regular fa-heart"></i>
+              <span class="nav-count-badge wishlist-count-badge" style="display: none;">0</span>
+            </a>
+
+            <a href="cart.html" class="nav-action-btn" title="View Cart">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span class="nav-count-badge cart-count-badge" style="display: none;">0</span>
+            </a>
+
+            <div id="navbar-auth-links" class="ms-1">
+              <a href="login.html" class="btn btn-outline-primary btn-sm fw-semibold">
+                <i class="fa-regular fa-user me-1"></i> Log In
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Breadcrumbs -->
+  <div class="bg-white border-bottom py-3 mb-4">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0 small">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Contact Us</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container mb-5">
+    <div class="text-center max-w-600 mx-auto mb-5">
+      <span class="text-primary fw-bold text-uppercase small" style="letter-spacing: 1px;">Help Center</span>
+      <h1 class="fw-bold mb-2">We'd Love to Hear From You</h1>
+      <p class="text-muted">Have a question regarding your order, product specifications, or feedback? Drop us a message or reach out via our direct contact channels.</p>
+    </div>
+
+    <!-- Contact Info Cards -->
+    <div class="row g-4 mb-5">
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center">
+          <div class="feature-icon-wrap mx-auto mb-3" style="width: 54px; height: 54px;">
+            <i class="fa-solid fa-location-dot text-primary fs-4"></i>
+          </div>
+          <h5 class="fw-bold mb-2">Headquarters</h5>
+          <p class="text-secondary small mb-0">ShopEase Commerce Tower, Suite 400<br>742 Evergreen Avenue, New York, NY 10001</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center">
+          <div class="feature-icon-wrap mx-auto mb-3" style="width: 54px; height: 54px;">
+            <i class="fa-solid fa-phone text-primary fs-4"></i>
+          </div>
+          <h5 class="fw-bold mb-2">Direct Phone</h5>
+          <p class="text-secondary small mb-1">Toll-Free: +1 (800) 555-EASE</p>
+          <p class="text-secondary small mb-0">Direct: +1 (555) 019-2834</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm rounded-4 p-4 text-center">
+          <div class="feature-icon-wrap mx-auto mb-3" style="width: 54px; height: 54px;">
+            <i class="fa-solid fa-envelope text-primary fs-4"></i>
+          </div>
+          <h5 class="fw-bold mb-2">Email Support</h5>
+          <p class="text-secondary small mb-1">General: support@shopease.demo</p>
+          <p class="text-secondary small mb-0">Returns: returns@shopease.demo</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Form & Message Card -->
+    <div class="row g-5 align-items-start">
+      <!-- Form Col 7 -->
+      <div class="col-lg-7">
+        <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
+          <h3 class="fw-bold mb-2">Send Us a Message</h3>
+          <p class="text-muted small mb-4">Complete this inquiry form and our customer care team will get back to you promptly.</p>
+
+          <!-- Demonstration Mode Banner -->
+          <div class="alert alert-secondary py-2 px-3 small d-flex align-items-center gap-2 mb-4">
+            <i class="fa-solid fa-flask-vial text-primary fs-5"></i>
+            <div>
+              <strong>Demonstration Mode:</strong> Messages submitted here simulate frontend validation and display a confirmation. No live emails are dispatched to an external server.
+            </div>
+          </div>
+
+          <!-- Success Alert Box (hidden initially) -->
+          <div id="contact-success-alert" class="alert alert-success p-3 rounded-3 mb-4" style="display: none;">
+            <div class="d-flex align-items-center gap-2">
+              <i class="fa-solid fa-circle-check fs-4 text-success"></i>
+              <div>
+                <strong class="d-block">Message Received!</strong>
+                <span class="small" id="contact-success-text">Thank you! Your inquiry has been submitted in frontend demonstration mode.</span>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" novalidate onsubmit="handleContactSubmit(event)">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="contact-name" class="form-label small fw-bold text-secondary">Your Name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="contact-name" placeholder="Alex Morgan" required>
+                <div class="invalid-feedback">Please enter your name.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="contact-email" class="form-label small fw-bold text-secondary">Email Address <span class="text-danger">*</span></label>
+                <input type="email" class="form-control" id="contact-email" placeholder="alex@example.com" required>
+                <div class="invalid-feedback">Please provide a valid email.</div>
+              </div>
+
+              <div class="col-12">
+                <label for="contact-subject" class="form-label small fw-bold text-secondary">Subject <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="contact-subject" placeholder="e.g. Order Delivery Status or Product Inquiry" required>
+                <div class="invalid-feedback">Please provide a subject.</div>
+              </div>
+
+              <div class="col-12">
+                <label for="contact-message" class="form-label small fw-bold text-secondary">Your Message <span class="text-danger">*</span></label>
+                <textarea class="form-control" id="contact-message" rows="5" placeholder="How can we help you today? Please include any relevant details..." required></textarea>
+                <div class="invalid-feedback">Please enter your message.</div>
+              </div>
+
+              <div class="col-12 mt-4">
+                <button type="submit" class="btn btn-primary rounded-pill px-5 py-3 fw-bold shadow-sm">
+                  <i class="fa-solid fa-paper-plane me-2"></i> Send Message (Demo)
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- FAQ Col 5 -->
+      <div class="col-lg-5" id="faq-section">
+        <h4 class="fw-bold mb-3"><i class="fa-solid fa-circle-question me-2 text-primary"></i>Frequently Asked Questions</h4>
+        <div class="accordion shadow-sm rounded-4 overflow-hidden" id="faqAccordion">
+          <div class="accordion-item border-0 border-bottom">
+            <h2 class="accordion-header" id="faqOne">
+              <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                How fast is standard shipping?
+              </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="faqOne" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-secondary small">
+                Standard orders ship within 24 hours from our regional distribution hubs and arrive within 2 to 4 business days. Free shipping applies to any order above ₹5,000.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item border-0 border-bottom">
+            <h2 class="accordion-header" id="faqTwo">
+              <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                What is your return policy?
+              </button>
+            </h2>
+            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="faqTwo" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-secondary small">
+                We offer a 30-day, no-questions-asked return window. All returned items must be in original condition with product packaging. Return postage is covered by ShopEase.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item border-0 border-bottom">
+            <h2 class="accordion-header" id="faqThree">
+              <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                Are all electronics under warranty?
+              </button>
+            </h2>
+            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="faqThree" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-secondary small">
+                Yes! Every consumer electronic item sold on ShopEase carries a comprehensive 1-year manufacturer guarantee with free repair or unit replacement.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item border-0">
+            <h2 class="accordion-header" id="faqFour">
+              <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                Can I cancel or modify my order?
+              </button>
+            </h2>
+            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="faqFour" data-bs-parent="#faqAccordion">
+              <div class="accordion-body text-secondary small">
+                Orders can be modified or cancelled within 2 hours of placement directly from your account page or by reaching out to our live support team.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4 col-md-6">
+          <a class="navbar-brand text-white mb-3 d-inline-flex" href="index.html">
+            <span class="brand-badge"><i class="fa-solid fa-bag-shopping"></i></span>
+            <span class="text-white">Shop<span class="text-primary">Ease</span></span>
+          </a>
+          <p class="text-secondary small pe-lg-4 mb-4">
+            Reliable e-commerce shopping with direct human support and complete transparency.
+          </p>
+        </div>
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5>Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="offers.html">Deals</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 col-6">
+          <h5>Shopping Perks</h5>
+          <ul class="footer-links">
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h5>Helpline</h5>
+          <p class="small text-secondary mb-2">Call toll-free for immediate assistance:</p>
+          <div class="text-white fw-bold"><i class="fa-solid fa-phone me-2 text-primary"></i>1-800-SHOPEASE</div>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex justify-content-between align-items-center">
+        <div>&copy; 2026 ShopEase E-Commerce. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script>
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const form = document.getElementById('contact-form');
+      const alertBox = document.getElementById('contact-success-alert');
+      const alertText = document.getElementById('contact-success-text');
+
+      if (!form.checkValidity()) {
+        form.classList.add('was-validated');
+        showToast('Validation Error', 'Please complete all required fields.', 'danger');
+        return;
+      }
+
+      const name = document.getElementById('contact-name').value.trim();
+      const subject = document.getElementById('contact-subject').value.trim();
+
+      alertText.textContent = `Thank you, ${name}! Your inquiry regarding "${subject}" was received (Frontend demonstration mode). Our support specialists would normally respond within 24 hours.`;
+      alertBox.style.display = 'block';
+
+      showToast('Message Received', 'Your inquiry was recorded successfully in demo mode!', 'success');
+
+      form.reset();
+      form.classList.remove('was-validated');
+
+      alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  </script>
+</body>
+</html>
